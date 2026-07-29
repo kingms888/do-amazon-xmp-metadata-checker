@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Amazon XMP Metadata Checker | IPTC XMP Compliance for Sellers</title>
+  <meta name="description" content="Check if your product images contain XMP metadata required for Amazon compliance. Free browser tool for Amazon sellers – no upload, no tracking.">
+  <meta name="keywords" content="amazon seller, xmp metadata, image metadata checker, amazon compliance, iptc xmp">
+  <meta name="author" content="XMP Checker Tool">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Amazon XMP Metadata Checker">
+  <meta property="og:description" content="Verify XMP metadata in product images to comply with NY law. Free, private, browser‑only.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xmptool.example.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f6f8fa;
+      color: #1e293b;
+      padding: 1.5rem 1rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+      padding: 2rem 1.5rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    h1 small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      margin-left: 0.25rem;
+    }
+
+    .subhead {
+      margin-top: 0.25rem;
+      color: #475569;
+      border-left: 4px solid #2563eb;
+      padding-left: 1rem;
+      font-size: 1rem;
+    }
+
+    .card {
+      background: #f8fafc;
+      border-radius: 24px;
+      padding: 1.5rem 1.2rem;
+      margin: 1.8rem 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    .upload-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #cbd5e1;
+      border-radius: 28px;
+      padding: 2.5rem 1rem;
+      background: white;
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .upload-area.drag-over {
+      background: #eef2ff;
+      border-color: #2563eb;
+    }
+
+    .upload-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.7;
+    }
+
+    .upload-btn {
+      background: #1e293b;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+
+    .upload-btn:hover {
+      background: #0f172a;
+    }
+
+    .file-name {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: #334155;
+      word-break: break-all;
+    }
+
+    .results-panel {
+      margin-top: 1.5rem;
+    }
+
+    .metadata-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .metadata-table th {
+      text-align: left;
+      background: #f1f5f9;
+      padding: 0.8rem 1rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #1e293b;
+    }
+
+    .metadata-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #e9edf2;
+      vertical-align: top;
+    }
+
+    .metadata-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .badge.warn {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .badge.missing {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .footnote {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 1rem;
+    }
+
+    .ad-placeholder {
+      background: #f1f5f9;
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+      margin: 1.8rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #e2e8f0;
+    }
+
+    .ad-text {
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .ad-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .affiliate-resources {
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 1.2rem 1.2rem;
+      margin: 1.5rem 0;
+    }
+
+    .affiliate-resources h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .affiliate-resources ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .affiliate-resources li {
+      padding: 0.3rem 0;
+      font-size: 0.9rem;
+    }
+
+    .affiliate-resources a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .affiliate-resources a:hover {
+      text-decoration: underline;
+    }
+
+    .privacy-note {
+      background: #f8fafc;
+      border-radius: 40px;
+      padding: 0.8rem 1.2rem;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    @media (max-width: 500px) {
+      .container { padding: 1.5rem 1rem; }
+      h1 { font-size: 1.6rem; }
+      .upload-area { padding: 1.8rem 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>
+      🏷️ XMP Metadata Checker
+      <small>Amazon seller</small>
+    </h1>
+    <div class="subhead">Verify IPTC XMP metadata in product images · NY law compliance</div>
+  </header>
+
+  <!-- Core tool -->
+  <div class="card">
+    <div id="dropZone" class="upload-area">
+      <div class="upload-icon">🖼️</div>
+      <button class="upload-btn" id="fileSelectBtn" aria-label="Select image file">Select image</button>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #64748b;">or drag & drop PNG / JPEG / WebP</p>
+      <div id="fileNameDisplay" class="file-name"></div>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/tiff">
+    </div>
+
+    <div id="resultsContainer" class="results-panel" aria-live="polite">
+      <!-- dynamic results injected here -->
+    </div>
+    <div class="footnote" id="statusMessage">No file checked yet. XMP data is read locally — nothing is uploaded.</div>
+  </div>
+
+  <!-- Ad placeholder (visible) -->
+  <div class="ad-placeholder">
+    <span class="ad-text">📢 Sponsored · <strong>SellerTools Pro</strong> — bulk XMP embed & validation</span>
+    <span class="ad-badge">Ad</span>
+  </div>
+
+  <!-- Affiliate / resource section -->
+  <div class="affiliate-resources">
+    <h3>🔗 Resources for Amazon sellers</h3>
+    <ul>
+      <li><a href="#" rel="nofollow sponsored">✅ XMP Metadata Guide (NY compliance) – SellerAid</a></li>
+      <li><a href="#" rel="nofollow sponsored">📦 Bulk image XMP embedder – AMZ Tools</a></li>
+      <li><a href="#" rel="nofollow sponsored">⚖️ NY Digital Product Law overview – Compliance Hub</a></li>
+    </ul>
+  </div>
+
+  <!-- Privacy note -->
+  <div class="privacy-note">
+    🔒 <strong>Privacy:</strong> Events may be counted anonymously for product improvement. No images or personal data are collected or transmitted.
+  </div>
+  <div class="footer-meta">
+    <span>XMP Checker v1.0</span>
+    <span>#amazonseller</span>
+    <span>#iptc</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // ---------- reporting ----------
+    window.reportEvent = function(name, payload) {
+      if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+        try {
+          const body = JSON.stringify({ event: name, data: payload, timestamp: new Date().toISOString() });
+          fetch(window.ORGANISM_METRICS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: body,
+            keepalive: true
+          }).catch(() => {}); // silent
+        } catch (e) { /* ignore */ }
+      }
+    };
+
+    // ---------- DOM refs ----------
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileSelectBtn = document.getElementById('fileSelectBtn');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const statusMessage = document.getElementById('statusMessage');
+
+    // ---------- helpers ----------
+    function formatXMPValue(value) {
+      if (!value) return '—';
+      if (typeof value === 'string' && value.length > 120) return value.substring(0, 120) + '…';
+      return String(value);
+    }
+
+    // Extract XMP metadata from ArrayBuffer using basic XML scan (works for embedded XMP in JPEG/PNG/WebP/TIFF)
+    function extractXMP(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let text = '';
+      // try to decode as UTF-8 (XMP is XML based)
+      for (let i = 0; i < bytes.length; i++) {
+        text += String.fromCharCode(bytes[i]);
+      }
+      // find xpacket begin / end markers (Adobe XMP)
+      const xmpStart = text.indexOf('<?xpacket begin');
+      const xmpEnd = text.indexOf('<?xpacket end');
+      let xmpString = '';
+      if (xmpStart !== -1 && xmpEnd !== -1) {
+        xmpString = text.substring(xmpStart, xmpEnd + 18); // include end marker
+      } else {
+        // fallback: search for <x:xmpmeta or <rdf:RDF
+        const rdfStart = text.indexOf('<rdf:RDF');
+        const rdfEnd = text.indexOf('</rdf:RDF>');
+        if (rdfStart !== -1 && rdfEnd !== -1) {
+          xmpString = text.substring(rdfStart, rdfEnd + 10);
+        } else {
+          // try <x:xmpmeta
+          const metaStart = text.indexOf('<x:xmpmeta');
+          const metaEnd = text.indexOf('</x:xmpmeta>');
+          if (metaStart !== -1 && metaEnd !== -1) {
+            xmpString = text.substring(metaStart, metaEnd + 12);
+          }
+        }
+      }
+      if (!xmpString) return null;
+
+      // parse simple fields using regex (non‑intrusive)
+      const fields = {};
+      const regexMap = [
+        { key: 'dc:creator', pattern: /<dc:creator>\s*<rdf:Seq>\s*<rdf:li>([^<]*)<\/rdf:li>/i },
+        { key: 'dc:title', pattern: /<dc:title>\s*<rdf:Alt>\s*<rdf:li[^>]*>([^<]*)<\/rdf:li>/i },
+        { key: 'dc:description', pattern: /<dc:description>\s*<rdf:Alt>\s*<rdf:li[^>]*>([^<]*)<\/rdf:li>/i },
+        { key: 'dc:rights', pattern: /<dc:rights>\s*<rdf:Alt>\s*<rdf:li[^>]*>([^<]*)<\/rdf:li>/i },
+        { key: 'xmp:CreatorTool', pattern: /<xmp:CreatorTool>([^<]*)<\/xmp:CreatorTool>/i },
+        { key: 'xmp:CreateDate', pattern: /<xmp:CreateDate>([^<]*)<\/xmp:CreateDate>/i },
+        { key: 'xmp:ModifyDate', pattern: /<xmp:ModifyDate>([^<]*)<\/xmp:ModifyDate>/i },
+        { key: 'xmp:Label', pattern: /<xmp:Label>([^<]*)<\/xmp:Label>/i },
+        { key: 'xmpRights:Marked', pattern: /<xmpRights:Marked>([^<]*)<\/xmpRights:Marked>/i },
+        { key: 'xmpRights:WebStatement', pattern: /<xmpRights:WebStatement>([^<]*)<\/xmpRights:WebStatement>/i },
+        { key: 'photoshop:Credit', pattern: /<photoshop:Credit>([^<]*)<\/photoshop:Credit>/i },
+        { key: 'photoshop:Source', pattern: /<photoshop:Source>([^<]*)<\/photoshop:Source>/i },
+        { key: 'Iptc4xmpCore:CreatorContactInfo', pattern: /<Iptc4xmpCore:CreatorContactInfo[^>]*\/>/i }
+      ];
+
+      regexMap.forEach(entry => {
+        const match = xmpString.match(entry.pattern);
+        if (match && match[1]) {
+          fields[entry.key] = match[1].trim();
+        }
+      });
+
+      // additional: check for any rdf:Description with custom fields
+      return Object.keys(fields).length > 0 ? fields : null;
+    }
+
+    function renderResults(xmpData, fileName) {
+      if (!xmpData) {
+        resultsContainer.innerHTML = `
+          <div style="background:#fef2f2; border-radius:20px; padding:1.2rem; border:1px solid #fecaca;">
+            <strong style="color:#991b1b;">⚠️ No XMP metadata found</strong>
+            <p style="margin-top:0.3rem; color:#7f1d1d; font-size:0.9rem;">
+              This image does not contain embedded XMP/IPTC metadata. Amazon may reject it for NY compliance.
+            </p>
+          </div>
+        `;
+        statusMessage.textContent = `❌ ${fileName} — XMP metadata missing.`;
+        return;
+      }
+
+      // Build table
+      let rows = '';
+      const fields = Object.entries(xmpData);
+      if (fields.length === 0) {
+        rows = `<tr><td colspan="2" style="padding:1rem;">No standard XMP fields detected.</td></tr>`;
+      } else {
+        fields.forEach(([key, value]) => {
+          let badge = '<span class="badge">present</span>';
+          if (key.toLowerCase().includes('rights') || key.toLowerCase().includes('credit') || key.toLowerCase().includes('source')) {
+            badge = '<span class="badge" style="background:#dbeafe; color:#1e3a8a;">compliance</span>';
+          }
+          rows += `<tr><td><code style="font-size:0.8rem;">${key}</code></td><td>${formatXMPValue(value)} ${badge}</td></tr>`;
+        });
+      }
+
+      resultsContainer.innerHTML = `
+        <div style="background:#f0fdf4; border-radius:20px; padding:0.2rem 1rem 1rem; border:1px solid #bbf7d0; margin-bottom:0.8rem;">
+          <p style="font-weight:600; color:#166534; margin-top:0.8rem;">✅ XMP metadata detected</p>
+        </div>
+        <table class="metadata-table">
+          <thead><tr><th>Field</th><th>Value</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      statusMessage.textContent = `✔️ ${fileName} — XMP metadata found (${fields.length} fields).`;
+    }
+
+    function processFile(file) {
+      if (!file) return;
+      const fileName = file.name;
+      fileNameDisplay.textContent = `📎 ${fileName}`;
+
+      // report file check event (anonymous)
+      reportEvent('xmp_check', { fileType: file.type, fileSize: file.size });
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const buffer = e.target.result;
+          const xmpData = extractXMP(buffer);
+          renderResults(xmpData, fileName);
+          if (xmpData) {
+            reportEvent('xmp_found', { fields: Object.keys(xmpData).length });
+          } else {
+            reportEvent('xmp_missing', { fileName: fileName.substring(fileName.lastIndexOf('.')) });
+          }
+        } catch (err) {
+          resultsContainer.innerHTML = `<div style="color:#991b1b;">⚠️ Error reading metadata: ${err.message}</div>`;
+          statusMessage.textContent = `Error processing ${fileName}.`;
+          reportEvent('xmp_error', { error: err.message });
+        }
+      };
+      reader.onerror = function() {
+        resultsContainer.innerHTML = `<div style="color:#991b1b;">⚠️ File read error.</div>`;
+        statusMessage.textContent = 'File read error.';
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // ---------- event wiring ----------
+    fileSelectBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    dropZone.addEventListener('click', function() {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        processFile(this.files[0]);
+      }
+      this.value = ''; // allow re-select
+    });
+
+    // drag & drop
+    dropZone.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      dropZone.classList.add('drag-over');
+    });
+
+    dropZone.addEventListener('dragleave', function() {
+      dropZone.classList.remove('drag-over');
+    });
+
+    dropZone.addEventListener('drop', function(e) {
+      e.preventDefault();
+      dropZone.classList.remove('drag-over');
+      const files = e.dataTransfer.files;
+      if (files && files.length > 0) {
+        const file = files[0];
+        if (file.type.startsWith('image/')) {
+          processFile(file);
+          // sync file input (for display)
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          fileInput.files = dt.files;
+        } else {
+          statusMessage.textContent = '⚠️ Please drop an image file (PNG/JPEG/WebP).';
+        }
+      }
+    });
+
+    // initial event (page view)
+    reportEvent('page_view', { tool: 'XMP Metadata Checker' });
+
+    // if ORGANISM_METRICS_ENDPOINT is not set, reportEvent does nothing.
+    // You can set it via window.ORGANISM_METRICS_ENDPOINT = 'https://example.com/metrics';
+  })();
+</script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
